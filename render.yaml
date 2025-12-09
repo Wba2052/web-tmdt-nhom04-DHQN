@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ie104-group2
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: node ./index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_HOST
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE
+        value: ie104_group2
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES
+        value: 7d
+      - key: JWT_COOKIE_EXPIRES
+        value: 7
