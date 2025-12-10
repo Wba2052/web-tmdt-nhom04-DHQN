@@ -33,6 +33,12 @@ app.use(cookieParser('secret'))
 // route init
 route(app)
 
-app.listen(cfg.port, () => {
-    console.log(`Website is running at http://${cfg.host}:${cfg.port}`)
-})
+// Export app for Vercel
+module.exports = app;
+
+// Listen only if running locally (not in Vercel)
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+    app.listen(cfg.port, cfg.host, () => {
+        console.log(`Website is running at http://${cfg.host}:${cfg.port}`)
+    })
+}
